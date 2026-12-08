@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Branching Paths: Growing Up with ADHD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F3FB;--card:#fff;--ink:#1B1F3B;--mut:#5B6083;--line:#D9DCF0;--teal:#17A89B;--tealbg:#DDF5F2;--sun:#FFC94A;--sunbg:#FFF2CC;--plum:#6C4CF1;--bad:#D6456B;--badbg:#FCE4EB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122A;--card:#1A1D3D;--ink:#EEF0FF;--mut:#A3A8CF;--line:#2E3262;--tealbg:#123E43;--sunbg:#463A12;--badbg:#44182B;--teal:#3DD5C5;--plum:#9C86FF}}
+:root[data-theme="dark"]{--bg:#10122A;--card:#1A1D3D;--ink:#EEF0FF;--mut:#A3A8CF;--line:#2E3262;--tealbg:#123E43;--sunbg:#463A12;--badbg:#44182B;--teal:#3DD5C5;--plum:#9C86FF}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+main{max-width:760px;margin:0 auto;padding:0 20px 64px}
+nav{max-width:760px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;border:1px solid var(--line)}
+.tabs a{padding:8px 18px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(38px,8vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--mut);max-width:560px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:16px 0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+button{font:inherit;cursor:pointer}
+.big{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:26px 16px;font:700 24px "Bricolage Grotesque",sans-serif;transition:transform .15s,border-color .15s}
+.big:hover{border-color:var(--plum);transform:translateY(-3px)}
+.big small{display:block;font:400 14px Figtree;color:var(--mut);margin-top:4px}
+.path{display:flex;align-items:center;margin:8px 0 22px;overflow-x:auto;padding:6px 2px}
+.node{flex:0 0 auto;text-align:center;font-size:12px;color:var(--mut);width:44px}
+.node i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:var(--line);border:3px solid var(--line)}
+.node.done i{background:var(--teal);border-color:var(--teal)}
+.node.now i{background:var(--sun);border-color:var(--ink);transform:scale(1.35)}
+.node.now{color:var(--ink);font-weight:700}
+.seg{flex:1 0 8px;height:3px;background:var(--line);margin-bottom:18px}
+.seg.done{background:var(--teal)}
+.age{display:inline-block;background:var(--sunbg);padding:3px 14px;border-radius:999px;font-weight:700;margin-bottom:12px}
+.stop h2{font-size:30px}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:16px 18px;border-radius:16px;font-weight:600;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--plum);transform:translateX(4px)}
+.res{margin-top:20px;padding:18px;border-radius:16px;background:var(--tealbg);animation:pop .35s ease}
+.res.warn{background:var(--badbg)}
+.res em{font-style:italic}
+.res b{display:block;margin-bottom:6px}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.go{margin-top:16px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:13px 28px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--tealbg);border-radius:999px;padding:5px 14px;font-size:15px}
+.bar{margin:12px 0}.bar div{display:flex;justify-content:space-between;font-weight:600}
+.track{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--plum));border-radius:99px;transition:width .8s}
+.rev{border-left:5px solid var(--sun);padding:6px 14px;margin:12px 0;background:var(--sunbg);border-radius:0 12px 12px 0}
+.note{font-size:14px;color:var(--mut)}
+section.sec{margin:34px 0}
+section.sec h2{font-size:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul{padding-left:20px;margin:.4em 0}li{margin:.3em 0}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tag{font-weight:700;color:var(--plum)}
+.wrap{overflow-x:auto}
+.panel{background:linear-gradient(135deg,#1B1F3B,#3B2FA0);border-radius:28px;padding:56px 24px;margin-top:10px;text-align:center}.panel h1{color:#fff;font-size:clamp(48px,12vw,88px);font-weight:800;margin:0}.panel p{color:#fff;font-size:22px;margin:.3em 0 0}.ref{padding-left:2em;text-indent:-2em;margin:.8em 0;font-size:15px}
+@media (max-width:620px){.pick,.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="logo"><span aria-hidden="true">🧠</span> Branching Paths</div>
+<div class="tabs"><a href="#game" id="tg">Play the game</a><a href="#learn" id="tl">Learn about ADHD</a></div></nav>
+<main>
+<div id="game"></div>
+<div id="learn" hidden>
+<div class="hero"><h1>What ADHD is, and what helps.</h1></div>
+
+<section class="sec card"><h2>What ADHD is</h2>
+<p>ADHD is a neurodevelopmental disorder with a persistent pattern of inattention and/or hyperactivity-impulsivity. It affects roughly 5–7% of children and 2–4% of adults, and it’s more frequent in males (about 2:1 in children, 1.6:1 in adults).</p>
+<p>It’s highly heritable (70–80%), involving many genes with small effects. Brain differences include smaller prefrontal cortex, basal ganglia, and cerebellum volumes, and cortical maturation about three years behind peers. Dopamine and norepinephrine pathways are affected, which is why stimulant medications help.</p>
+<p>Genes aren’t destiny on their own. Prenatal smoking or alcohol exposure, premature birth, and early lead exposure raise risk, and early adversity or family conflict can make symptoms heavier in people who are already genetically susceptible, though these don’t cause ADHD by themselves. In brain-network studies, the “mind-wandering” network often fails to quiet down during tasks, which may explain attention lapses. Cognitive tests can’t diagnose it either: roughly a third of children with ADHD show no clinically meaningful impairment on them.</p></section>
+
+<section class="sec card"><h2>How it’s diagnosed</h2>
+<p>Six or more symptoms for ages up to 16, five or more for 17 and older, lasting at least 6 months. Symptoms must start before age 12, appear in two or more settings, interfere with functioning, and not be better explained by another disorder.</p>
+<div class="two"><div><h3>Inattention</h3><ul><li>Misses details, careless mistakes</li><li>Trouble holding attention</li><li>Doesn’t seem to listen</li><li>Doesn’t follow through on tasks</li><li>Trouble organizing</li><li>Avoids sustained mental effort</li><li>Loses things</li><li>Easily distracted</li><li>Forgetful in daily activities</li></ul></div>
+<div><h3>Hyperactivity-impulsivity</h3><ul><li>Fidgets or squirms</li><li>Leaves seat when expected to stay</li><li>Runs or climbs (or feels restless)</li><li>Can’t play or relax quietly</li><li>“On the go,” driven by a motor</li><li>Talks excessively</li><li>Blurts out answers</li><li>Trouble waiting a turn</li><li>Interrupts or intrudes</li></ul></div></div>
+<p><b>Three presentations:</b> inattentive, hyperactive-impulsive, and combined. <b>Associated features</b> (not core criteria): emotional dysregulation, which includes irritability, low frustration tolerance, and outbursts, and sluggish cognitive tempo, a debated pattern of low energy and absent-mindedness (estimated in 39–59% of adults with ADHD). Emotional dysregulation shows up in about 50–75% of children and 34–70% of adults with ADHD.</p>
+<p><b>How an evaluation works:</b> there’s no blood test, scan, or EEG that diagnoses ADHD. A clinician reviews mental and medical history, asks about childhood behavior and school experiences, often talks with family, teachers, or partners, and uses standardized rating scales (for adults, tools like the Wender Utah scale). Stress, sleep disorders, anxiety, depression, and other illnesses can look similar, so these are ruled out first. Younger children in a class are more likely to be diagnosed than their older classmates.</p></section>
+
+<section class="sec card"><h2>ADHD across the lifespan</h2>
+<ul><li><b>Preschool (3–5):</b> Hyperactivity, impulsivity, trouble with transitions, and emotional meltdowns stand out. Because many young children are active and impulsive, diagnosis is hard and reserved for severe cases with real impairment.</li>
+<li><b>Elementary (6–11):</b> Diagnosis peaks here, with prevalence as high as 13% in 9-year-old boys. Hyperactivity is the most visible sign at first, but as academic and social demands grow, inattention becomes more prominent and starts to affect schoolwork and friendships.</li>
+<li><b>Adolescence (12–17):</b> Hyperactivity usually softens into restlessness and fidgeting, while inattention and impulsivity keep causing academic, organizational, and relationship problems. Risky behavior rises: ADHD raises the risk of substance misuse about 1.5-fold (2.4-fold for smoking) and problematic media use about 9-fold. Emotional swings, academic failure, and peer rejection are more common.</li>
+<li><b>Adulthood (18+):</b> About 50–65% of childhood cases keep significant symptoms, though estimates vary widely between studies. Restlessness turns inward, and inattention, disorganization, and time-management trouble dominate. Executive function difficulties (starting tasks, planning, working memory) drive much of the strain, linked to lower educational attainment, more job instability and missed work, and more conflict in relationships. Irritability, low frustration tolerance, and mood swings are common. In adults, the combined presentation is most common (about 60%), the inattentive presentation about 30%, and the purely hyperactive-impulsive one is rare.</li>
+<li><b>Later life:</b> Symptoms can continue in older adults, though in some people they become less severe and less impairing.</li></ul>
+<p>Many adults are diagnosed late. In one US estimate, about 56% of adults with ADHD were first diagnosed at 18 or older, often after a child’s diagnosis or when work and family demands outgrew old coping strategies. It’s never too late to seek an evaluation.</p></section>
+
+<section class="sec card"><h2>Girls, women, and late diagnosis</h2>
+<p>Boys and men tend to show more hyperactive and impulsive symptoms, while girls and women are more likely to be diagnosed with the inattentive presentation. Girls’ symptoms are often quieter, so they get missed. In a Danish registry, the boy-to-girl ratio in adolescents fell from about 8:1 to 1.6:1 between 1995 and 2010, probably reflecting better recognition. In US data, about 61% of women with ADHD were first diagnosed as adults, compared with about 40% of men.</p>
+<p>Women more often report emotional ups and downs, chronic overwhelm, perfectionism, and self-criticism, and they have higher rates of depression and anxiety, which can hide the ADHD underneath. Men more often show substance use and externalizing behavior. Some women also notice symptoms worsen around their periods, after pregnancy, and during menopause. Presentation types themselves don’t differ much by sex in adults, so the gap is largely about how symptoms are expressed and noticed.</p></section>
+
+<section class="sec card"><h2>Conditions that often come with ADHD</h2>
+<div class="wrap"><table><tr><th>Condition</th><th>How common</th></tr>
+<tr><td>Anxiety</td><td>25–40%</td></tr><tr><td>Depression</td><td>18–30%</td></tr><tr><td>Learning disorders</td><td>30–50%</td></tr><tr><td>Autism spectrum</td><td>~30–50%</td></tr>
+<tr><td>Oppositional defiant or conduct disorder (children)</td><td>27–55%</td></tr><tr><td>Sleep disorders</td><td>25–70% of children; about 60% of adults screen positive</td></tr>
+<tr><td>Developmental coordination disorder (children)</td><td>30–50%</td></tr><tr><td>Tic disorders (children)</td><td>~20%</td></tr>
+<tr><td>Substance use disorders (adults)</td><td>25–50%</td></tr><tr><td>Binge-eating or bulimia (adults)</td><td>9–30%</td></tr></table></div>
+<p>Overall, about 50–80% of adults with ADHD meet criteria for at least one other psychiatric condition. Rates vary by age and study. Adolescent girls with ADHD also face a higher risk of obesity (about 1.2-fold), and children with ADHD have more migraines and epilepsy than their peers.</p>
+<p>These conditions interact with ADHD. Anxiety in ADHD is often secondary to repeated setbacks and the strain of compensating. Anxiety and depression tend to be situational or episodic, while ADHD is chronic. Sleep disorders improve with better sleep, but ADHD doesn’t. Learning disorders affect one domain, while ADHD cuts across all of them. Trauma and substance use can mimic ADHD, but ADHD predates them. Treating ADHD can ease depressive symptoms in some people.</p></section>
+
+<section class="sec card"><h2>Treatments</h2>
+<p><b>Combined (multimodal) treatment works best.</b> Medication improves symptoms but doesn’t teach skills. Behavioral therapy teaches skills but is harder without medication. In the large MTA trial, medication and combined treatment beat behavioral therapy alone and routine community care after 14 months, and the combination worked at a lower medication dose. Treatment starts with a plan that covers the person’s psychological, behavioral, and school or work needs, and the person and family help shape it.</p>
+<h3>Children and teens</h3>
+<ul><li><b>Parent training and education:</b> first-line for children under 5, and offered to all families. Programs build parenting skills and reduce ADHD behaviors and conflict.</li>
+<li><b>School supports:</b> fewer classroom distractions, teaching adjustments, and skills for self-management. In the US, accommodations like extra test time or preferred seating can be set up through a 504 Plan or an IEP.</li>
+<li><b>Medication:</b> for children under 5, only after a second specialist opinion. For ages 5 and up, only when symptoms still cause significant impairment after environmental changes are tried and evaluated.</li></ul>
+<h3>Adults</h3>
+<ul><li><b>CBT</b> shows moderate benefits and helps with focus, organization, and breaking tasks into steps.</li>
+<li><b>Coaching and skills training,</b> family or couples therapy, support groups, and psychoeducation for the person and their family.</li>
+<li><b>Medication:</b> stimulants show the largest effects in adults, with non-stimulants like atomoxetine as an option when stimulants don’t work, aren’t tolerated, or carry misuse risk.</li></ul>
+<h3>Medication basics</h3>
+<ul><li><b>Stimulants</b> (methylphenidate, amphetamines) act on dopamine, with a 70–80% response rate. Effects start right away and last only as long as the medication does. In Europe, methylphenidate is the usual first choice.</li>
+<li><b>Non-stimulants</b> (atomoxetine, guanfacine) take a couple of weeks to build up and aren’t controlled substances. Antidepressants are sometimes prescribed too, but aren’t FDA-approved for ADHD.</li>
+<li><b>Side effects</b> most often include reduced appetite and sleep problems. Appetite loss often fades, and taking medication after meals can help. Doses are adjusted, formulations switched, or medications changed if side effects persist, and medication is reviewed at least yearly.</li>
+<li>Only a clinician trained in ADHD should start medication, after checking medical history, heart health, and other medications. People who have a substance use history may be steered toward non-stimulants.</li></ul>
+<h3>Everyday strategies</h3>
+<ul><li>Regular exercise, regular meals, and 7–9 hours of sleep, with screens off at least an hour before bed.</li>
+<li>Consistent routines, written reminders, short breaks, and splitting big tasks into smaller steps.</li>
+<li>Staying connected with supportive people who understand ADHD.</li>
+<li><b>Sleep treatment:</b> an early, small trial found it improved sleep quality and fatigue in adults with ADHD.</li></ul>
+<h3>Limited evidence</h3>
+<p>Cognitive training modestly improves the exact tasks practiced, but the gains don’t usually carry over to core ADHD symptoms. Neurofeedback can reduce some symptoms, but its effects are lower than medication and therapy, and some of the benefit may come from non-specific factors. Diet changes and supplements generally haven’t been shown to treat ADHD effectively, though omega-3s show a small benefit in some studies. One computer game, EndeavorRx, is FDA-approved.</p></section>
+
+<section class="sec card"><h2>Sources</h2>
+<p class="ref">Bogdańska-Chomczyk, E., Majewski, M. K., &amp; Kozłowska, A. (2025). ADHD in adulthood: Clinical presentation, comorbidities, and treatment perspectives. <i>International Journal of Molecular Sciences, 26</i>(22), Article 11020. https://doi.org/10.3390/ijms262211020</p>
+<p class="ref">Drechsler, R., Brem, S., Brandeis, D., Grünblatt, E., Berger, G., &amp; Walitza, S. (2020). ADHD: Current concepts and treatments in children and adolescents. <i>Neuropediatrics, 51</i>(5), 315–335. https://doi.org/10.1055/s-0040-1701658</p>
+<p class="ref">National Institute of Mental Health. (2024). <i>Attention-deficit/hyperactivity disorder: What you need to know</i> (NIH Publication No. 24-MH-8300). U.S. Department of Health and Human Services, National Institutes of Health. https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know</p>
+<p class="ref">Platania, N. M., Starreveld, D. E. J., Wynchank, D., Beekman, A. T. F., &amp; Kooij, S. (2025). Bias by gender: Exploring gender-based differences in the endorsement of ADHD symptoms and impairment among adult patients. <i>Frontiers in Global Women’s Health, 6</i>, Article 1549028. https://doi.org/10.3389/fgwh.2025.1549028</p>
+<p class="ref">Tripodi, B., Carbone, M. G., Matarese, I., Rizzato, R., Della Rocca, F., De Dominicis, F., &amp; Callegari, C. (2025). Effectiveness of pharmacological treatments for adult ADHD on psychiatric comorbidity: A systematic review. <i>Journal of Clinical Medicine, 14</i>(24), Article 8848. https://doi.org/10.3390/jcm14248848</p>
+<p class="ref">van der Ham, M., Bijlenga, D., Molenaar, N., Starreveld, D. E. J., Böhmer, M. N., Wettstein, R., Dumont, G., Beekman, A. T. F., &amp; Kooij, S. (2026). The effects of sleep treatment on symptoms of ADHD, sleep quality, fatigue, and depressive symptoms in adults. <i>Journal of Attention Disorders, 30</i>(3), 354–369. https://doi.org/10.1177/10870547251379103</p>
+<p class="note">This site is educational and isn’t medical advice. Talk to a qualified professional about any real concerns.</p></section>
+</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),R=a=>a[Math.floor(Math.random()*a.length)];
+const W=o=>{let r=Math.random()*Object.values(o).reduce((a,b)=>a+b);for(const k in o)if((r-=o[k])<0)return k};
+const SYM={i:["your mind drifts off mid-sentence","you lose your things constantly","you can’t seem to finish what you start","you miss instructions while daydreaming"],
+h:["you can’t stay in your seat","you blurt things out before you think","you’re always on the go","you struggle to wait your turn"]};
+const FL={ed:["Emotional dysregulation","Big feelings that are hard to calm, shaping moods and relationships.","Relationships","you blow up over small things, then feel awful about it","and look into the big reactions"],
+ld:["A reading disorder","A separate learning difficulty that attention strategies alone can’t fix.","School","reading is a slog and nobody has said why","and look into why reading is so hard"],
+sl:["A delayed sleep schedule","Your body clock runs late, making mornings and focus harder.","Sleep","you’re exhausted and can’t fall asleep until the early hours","and look into your sleep"],
+an:["Anxiety","Worry that grows from repeated frustrations and unmet expectations.","Mind","your stomach knots up before anything new","and look into the worry"],
+dp:["Depression","A heavy, flat mood that makes even good things feel far away.","Mind","everything feels flat and nothing seems fun","and look into how low you’ve felt"]};
+const DOM=["School","Work","Relationships","Mind","Sleep"],PL={i:"Inattentive",h:"Hyperactive-impulsive",c:"Combined"};
+const MEM={13:s=>s.ch[10]==0?" The medication helps in class, but you’re still wired at bedtime.":s.ch[10]==1?" Therapy is slow, but you’re learning to read people a little better.":"",
+16:s=>s.ch[13]==0?" The coping skills from therapy are right there if you use them.":" Nobody ever taught you what to do when the stress piles up.",
+19:s=>s.ch[7]==0?" The supports you got in elementary school never followed you here.":s.ch[7]==1?" Reading assignments pile up faster than you can get through them.":"",
+23:s=>s.ch[19]==0?" Your evaluation gives you something concrete to bring to your manager.":" You never got evaluated, so you have no formal support at work.",
+28:s=>s.ch[23]==0?" Your coaching tools help, but they don’t fix everything.":" Losing that first job still weighs on you."};
+const STOPS=[
+{a:4,t:"Preschool",x:v=>`You like playing, but ${v[0]}. When your teacher says it’s time to switch activities, your chest gets tight and you cry before you even know why. Today your teacher told your parents she wants to talk.`,
+ o:[{t:"Your parents join a parent training program",g:1,d:["Mind",10],r:()=>`Your meltdowns ease, and your parents learn tools to help you. Under age 5, parent training is first-line, and medication isn’t offered without a specialist’s second opinion.`},
+    {t:"Your parents wait and see",d:["Mind",-8],r:()=>`Your big feelings are brushed off as ordinary childhood behavior, and nobody recognizes that you need extra support managing them.`}]},
+{a:7,t:"Elementary school",x:v=>`Homework takes you hours, and ${v[1]}. Reading feels like pushing through mud while everyone else glides past. You’ve started telling people you hate school, because that’s easier than saying you feel stupid.`,
+ o:[{t:"You ask the school for an evaluation and accommodations",g:1,ad:1,d:["School",12],r:p=>p.f.ld?`The evaluation finds a reading disorder, and you get real support.`:`Accommodations make school noticeably easier.`},
+    {t:"Your parents push you harder at home",d:["School",-8],f:"ld",r:()=>`Grades slip, and homework becomes a nightly fight.`,rf:`Reading stays a struggle nobody has named, and you start avoiding homework.`}]},
+{a:10,t:"Social strain",x:v=>`You keep missing things friends seem to pick up instantly, like when to jump into a conversation or when a joke is over, and ${v[0]}. This week your closest friends moved to a different lunch table without telling you. Your teacher says it’s time to consider more support.`,
+ o:[{t:"You start a medication trial plus therapy",ad:1,sl:1,d:["School",8],r:p=>p.ms?`Your focus improves, but falling asleep gets harder. Your medication may be contributing, and your sleep needs its own look.`:`Your focus improves, and you tolerate the medication well, apart from a smaller appetite.`},
+    {t:"You do behavioral therapy only",d:["Relationships",-6],r:()=>`Progress is slower, and the loneliness hangs on.`}]},
+{a:13,t:"Middle school",x:v=>`Your moods swing without warning. You snap at your family after school, then cry over a small comment from a teacher, and ${v[1]}. You’ve stopped getting invited to things. The school counselor says you seem overwhelmed, not lazy.`,
+ o:[{t:"You begin skills-based therapy (CBT)",g:1,ad:1,d:["Mind",8],r:()=>`You start building coping tools, and things get easier, though it takes practice.`},
+    {t:"Everyone says you’ll grow out of it",d:["Mind",-6],f:"an",r:()=>`The stress piles up.`,rf:`The pressure turns into constant worry.`}]},
+{a:16,t:"Pressure and impulses",x:v=>`You understand the material, but starting assignments, tracking deadlines, and organizing your work keep getting harder, and you’re exhausted from trying to keep up. At a party, a friend offers you a vape and says it’ll calm you down. You’re exhausted, and honestly you’d take almost anything that would make your head quiet.`,
+ o:[{t:"You say no and talk to a counselor about your stress and sleep",g:1,ad:1,d:["Mind",8],x:["Sleep",5],r:()=>`You get help with what’s actually wrong.`},
+    {t:"You take it",d:["Mind",-12],f:"dp",r:()=>`Your risk of substance use climbs (a 2.4-fold increase for smoking in ADHD), and the relief doesn’t last.`,rf:`The relief doesn’t last, your risk of substance use climbs (2.4-fold for smoking in ADHD), and your mood sinks.`}]},
+{a:19,t:"College",x:v=>`There’s no structure here, and the workarounds that got you through high school have stopped working. You know exactly what needs doing but can’t make yourself start, you underestimate how long things take, and you can stare at a reading for an hour and retain nothing. Your professor says you’re clearly capable, which somehow makes it worse.`,
+ o:[{t:"You seek a formal evaluation and accommodations",g:1,ad:1,d:["School",12],r:p=>p.s=="girl"?`Your struggles finally have a name. This late-diagnosis path is common for girls, whose symptoms are often missed earlier.`:`Your struggles finally have a name, and support follows.`},
+    {t:"You push through alone",d:["School",-15],f:"dp",x:["Mind",-8],r:()=>`You fail classes and burn out.`,rf:`You fail classes, burn out, and start to feel hollow.`}]},
+{a:23,t:"First job",x:v=>`You’re smart and people like you, but ${v[1]}. You’re late with deliverables, keep underestimating how long tasks take, and forget details from meetings. Your manager says you have potential but need to get organized, and you’ve started to feel like you’re faking it.`,
+ o:[{t:"You try ADHD coaching or therapy",g:1,ad:1,d:["Work",12],r:()=>`Practical systems finally start to stick.`},
+    {t:"You rely on willpower",d:["Work",-15],x:["Mind",-6],f:"ed",r:()=>`You lose the job and spiral into shame.`,rf:`You lose the job, and the frustration boils over at home.`}]},
+{a:28,t:"Worn out",x:v=>`You’re worn out most days, and your partner is frustrated that you’re distracted and forgetful. Your doctor says there are two ways to approach it.`,
+ o:[{t:"You treat your ADHD and sleep together",g:1,ad:1,d:["Sleep",12],x:["Relationships",6],r:p=>p.f.sl?`Your delayed sleep schedule finally gets treated, and your sleep quality and fatigue improve (early evidence, small trial).`:`Sleep quality and fatigue improve (early evidence, small trial).`},
+    {t:"You treat your ADHD only",d:["Sleep",-10],x:["Relationships",-6],f:"sl",r:()=>`You’re still exhausted, and it drags on everything.`,rf:`Your sleep problem keeps dragging everything down.`}]},
+{a:31,t:"At home",x:v=>`Your partner says they feel unheard. You interrupt, forget plans you made together, and drift off in the middle of conversations. They suggest getting some outside help.`,
+ o:[{t:"You go to couples therapy and learn about ADHD together",g:1,ad:1,d:["Relationships",12],r:()=>`You learn ways to communicate that work for both of you, and your partner understands ADHD better.`},
+    {t:"You promise to try harder on your own",d:["Relationships",-10],r:()=>`Good intentions fade, and the same arguments come back.`}]}];
+let S,V=$("#game");
+const add=(k,n)=>S.sc[k]=Math.max(0,Math.min(100,S.sc[k]+n));
+function roll(sex){
+ const pres=sex=="girl"?W({c:58,i:35,h:7}):W({c:60,i:30,h:10});
+ const pool=pres=="i"?SYM.i:pres=="h"?SYM.h:[...SYM.i.slice(0,2),...SYM.h.slice(0,2)];
+ const P=sex=="girl"?{ed:.65,ld:.35,sl:.6,an:.45,dp:.3}:{ed:.65,ld:.45,sl:.6,an:.3,dp:.2};
+ let f,n;do{f={};n=0;for(const k in P)if(f[k]=Math.random()<P[k])n++}while(n<2||n>4);
+ S={s:sex,pres,vis:[...pool].sort(()=>Math.random()-.5),f,i:0,sc:Object.fromEntries(DOM.map(d=>[d,60])),st:{},hit:{},res:{},n:{},ord:[],ch:{},ms:Math.random()<.3,on:Object.fromEntries(Object.keys(f).filter(k=>f[k]).map(k=>[k,R(ON[k])]))};
+}
+const ON={ed:[4,7],ld:[7],sl:[10,13],an:[10,13,16],dp:[16,19,23]};
+const NT=a=>a<19?"the adults around you have":a==19||a==31?"you’ve":a==23?"your coworkers have":"your partner has";
+const PX={i:{4:"At circle time you stare out the window while the others sing along.",7:"Your teacher says you’re sweet and quiet, but you rarely finish anything and often seem to be somewhere else.",10:"Group projects are the worst: you lose track of what everyone agreed on and miss your part.",13:"Your locker and backpack are a mess, and teachers say you’re smart but “in your own world.”",16:"Zoning out through half of every lecture means you’re always scrambling to catch up.",19:"You often realize halfway through a lecture that you haven’t heard a word.",23:"In meetings your mind wanders, and you often have to ask people to repeat themselves.",28:"You keep losing your keys, your phone, and track of what you promised to do.",31:"You forget what your partner said ten minutes ago, which feels like not caring even though it isn’t."},
+h:{4:"You can’t sit through circle time, and you’re up and running before the teacher finishes the instructions.",7:"Your teacher says you talk constantly and can’t stay in your seat for even one lesson.",10:"In games you can’t wait your turn, and kids get tired of you grabbing things and cutting in.",13:"You fidget through every class, and teachers say you can’t stop talking.",16:"You’re restless in every class, and long stretches of sitting feel almost physically painful.",19:"Sitting through a ninety-minute lecture feels impossible, so you keep slipping out to pace the hall.",23:"You’re restless at your desk, so you take lots of walks, and you blurt out ideas before others finish.",28:"You feel constantly driven, always taking on more, and you rarely slow down enough to rest.",31:"You talk over your partner and jump ahead, and you’re restless in quiet moments together."},
+c:{4:"You bounce around circle time, then suddenly zone out in the middle of a song.",7:"Your teacher says you can’t sit still, but when she asks you something you often have no idea what she said.",10:"You interrupt constantly, then lose track of what the conversation was about.",13:"You’re fidgety and chatty in class, but you also lose half your homework.",16:"You’re restless and impulsive, yet you can’t get started on anything that matters.",19:"You bounce between tasks, restless, and nothing gets finished.",23:"You blurt out ideas in meetings, then forget the follow-up.",28:"You’re always on the go, and you’re always losing things.",31:"You interrupt your partner, then forget what they asked you to do."}};
+const urgent=()=>S.ord.find(k=>S.st[k]==1);
+const open=(k,a)=>{if(S.f[k]&&!S.st[k]){S.st[k]=1;S.hit[k]=a;S.ord.push(k);return 1}};
+function path(){return `<div class="path" aria-label="Progress">${STOPS.map((s,i)=>`<div class="node ${i<S.i?"done":i==S.i?"now":""}"><i></i>${s.a}</div>`).join('<div class="seg"></div>')}<div class="seg"></div><div class="node ${S.i>=STOPS.length?"now":""}"><i></i>35</div></div>`}
+function start(){V.innerHTML=`<div class="panel"><h1>ADHD Life</h1><p>Choose your character</p></div>
+<div class="pick"><button class="big" data-s="girl">A girl</button><button class="big" data-s="boy">A boy</button></div>`;
+ V.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{roll(b.dataset.s);intro()})}
+function intro(){V.innerHTML=`<div class="hero"><h1>Meet your character.</h1></div><div class="card"><p>You’re a ${S.s}. Your ADHD is <b>${PL[S.pres].toLowerCase()}</b>.</p><p><b>Your parents notice:</b></p><div class="chips">${S.vis.slice(0,3).map(v=>`<span class="chip">${v[0].toUpperCase()+v.slice(1)}</span>`).join("")}</div><p class="note">There may be more going on that they don’t know yet.</p><button class="go" id="b">Begin at age 4</button></div>`;$("#b").onclick=stop}
+function stop(){
+ const s=STOPS[S.i];
+ for(const k in S.on)if(S.on[k]==s.a)open(k,s.a);
+ const th=urgent(),v=[S.vis[0],S.vis[1]],m=MEM[s.a]?MEM[s.a](S):"",
+ o=s.o.map((c,i)=>({...c,i})).sort(()=>Math.random()-.5);
+ V.innerHTML=path()+`<div class="card stop"><span class="age">Age ${s.a}</span><h2>${s.t}</h2><p>${s.x(v)} ${PX[S.pres][s.a]}${m}${th?` Lately, ${FL[th][3]}, and ${NT(s.a)} started to notice.`:""}</p><div class="opts">${o.map(c=>`<button class="opt" data-i="${c.i}">${c.t}${th&&c.ad?`, ${FL[th][4]}`:""}</button>`).join("")}</div><div id="out"></div></div>`;
+ V.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(s,+b.dataset.i,th))}
+function pick(s,i,th){
+ const c=s.o[i];S.ch[s.a]=i;
+ V.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+ let t=c.r(S),x="",bad=!c.g&&!c.ad;
+ add(c.d[0],c.d[1]);if(c.x)add(c.x[0],c.x[1]);if(c.sl&&S.ms)add("Sleep",-6);
+ if(th&&c.ad){S.st[th]=3;S.res[th]=s.a;add(FL[th][2],8);x=`<br><br><b>It has a name now: ${FL[th][0]}.</b>You get support for it, which eases things, though it doesn’t disappear.`}
+ else if(th){S.n[th]=(S.n[th]||0)+1;if(Math.random()<.75){add(FL[th][2],-3*S.n[th]);x=`<br><br>Nothing changes for what you’ve been struggling with, and it gets heavier.`;bad=true}else x=`<br><br>You scrape by for now, but it hasn’t gone away.`}
+ $("#out").innerHTML=`<div class="res ${bad?"warn":""}"><b>What happened</b><em>${t}</em>${x}</div><button class="go" id="n">${S.i==STOPS.length-1?"See your ending":"Next stop"}</button>`;
+ $("#n").onclick=()=>{S.i++;S.i>=STOPS.length?end():stop()};$("#n").focus()}
+function end(){
+ const fl=Object.keys(S.f).filter(k=>S.f[k]);
+ const out=k=>S.res[k]?`You got help at age ${S.res[k]}.`:S.hit[k]?`It surfaced at age ${S.hit[k]} and was never addressed.`:`It stayed quiet.`;
+ V.innerHTML=path()+`<div class="hero"><h1>Age 35.</h1><p>Here’s where your choices left you.</p></div><div class="card">${DOM.map(d=>`<div class="bar"><div><span>${d}</span><span>${S.sc[d]}</span></div><div class="track"><div class="fill" style="width:${S.sc[d]}%"></div></div></div>`).join("")}</div>
+<div class="card"><h3>What was happening all along</h3><p>You had <b>${PL[S.pres].toLowerCase()}</b> ADHD, plus:</p>${fl.map(k=>`<div class="rev"><b>${FL[k][0]}</b><br>${FL[k][1]} <i>${out(k)}</i></div>`).join("")}
+<p class="note">Real life is messier than a game, and no single choice decides everything. Treatment works best when it combines medication, skills, and support. This is an educational simulation, not medical advice. <a href="#learn">Learn more about ADHD</a>.</p><button class="go" id="r">Play again</button></div>`;
+ $("#r").onclick=start}
+function route(){const l=location.hash=="#learn";$("#learn").hidden=!l;V.hidden=l;$("#tl").className=l?"on":"";$("#tg").className=l?"":"on";window.scrollTo(0,0)}
+addEventListener("hashchange",route);start();route();
+</script>
+</body>
+</html>
